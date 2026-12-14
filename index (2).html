@@ -1,0 +1,2030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#065f46" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>صيدليات عبدالعزيز | Abdulaziz Pharmacies - الحضور والرواتب والتوصيل</title>
+  <style>
+    :root {
+      --bg: #f0fdf4;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #059669;
+      --primary-dark: #064e3b;
+      --primary-light: #d1fae5;
+      --accent: #0284c7;
+      --accent-light: #e0f2fe;
+      --success: #059669;
+      --success-light: #d1fae5;
+      --warning: #d97706;
+      --warning-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, Arial, sans-serif;
+    }
+
+    body {
+      background: #f1f5f9;
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding-bottom: 40px;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #064e3b 0%, #059669 100%);
+      color: #fff;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.18);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: rgba(255,255,255,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+    }
+
+    .brand h1 {
+      font-size: 16px;
+      font-weight: 700;
+    }
+
+    .brand small {
+      display: block;
+      font-size: 11px;
+      color: #d1fae5;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    /* Buttons */
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s, opacity 0.15s, background 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-warning { background: var(--warning); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+    .btn-ghost { background: rgba(255,255,255,0.16); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12px; border-radius: 8px; }
+    .btn-lg { padding: 14px 20px; font-size: 16px; width: 100%; }
+
+    /* Cards */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Forms */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-size: 14px;
+      background: #fff;
+      color: var(--text);
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-success { background: var(--success-light); color: #065f46; }
+    .badge-warning { background: var(--warning-light); color: #92400e; }
+    .badge-danger { background: var(--danger-light); color: #991b1b; }
+    .badge-info { background: var(--accent-light); color: #075985; }
+    .badge-gray { background: #e2e8f0; color: #334155; }
+
+    /* Login Screen */
+    .login-wrap {
+      max-width: 440px;
+      margin: 24px auto;
+    }
+
+    .role-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .role-tab {
+      padding: 12px 8px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-alt);
+      text-align: center;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .role-tab.active {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .quick-demo {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .demo-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .demo-chip {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    /* Navigation Tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .nav-tab {
+      white-space: nowrap;
+      padding: 10px 14px;
+      border-radius: 10px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .nav-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 14px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+    }
+
+    .kpi-label { font-size: 12px; color: var(--text-muted); }
+    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 11px 10px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      color: #334155;
+    }
+
+    /* GPS Box */
+    .gps-box {
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .gps-box.in-range {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .gps-box.out-range {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+
+    .clock-display {
+      text-align: center;
+      padding: 14px;
+      background: linear-gradient(135deg, #ecfdf5, #f8fafc);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      border: 1px solid #a7f3d0;
+    }
+
+    .clock-time {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: 1px;
+    }
+
+    /* Fleet Radar Map */
+    .radar-map {
+      width: 100%;
+      height: 360px;
+      background: #0f172a;
+      border-radius: 12px;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+
+    .radar-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.25);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 2000;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+      display: none;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, .no-print { display: none !important; }
+      body { background: #fff; }
+      .modal-backdrop { position: static; background: none; display: block !important; }
+      .modal-card { box-shadow: none; max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar no-print">
+    <div class="brand">
+      <div class="brand-icon">⚕️</div>
+      <div>
+        <h1 id="headerCompanyName">صيدليات عبدالعزيز | Abdulaziz Pharmacies</h1>
+        <small id="headerSubtitle">نظام الحضور باللوكيشن والرواتب وتتبع مناديب الصيدلية</small>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost btn-sm" onclick="openModal('installModal')">📲 تثبيت التطبيق</button>
+      <button id="logoutBtn" class="btn btn-danger btn-sm hidden" onclick="logout()">خروج</button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ==================== 1. LOGIN SCREEN ==================== -->
+    <section id="loginView" class="login-wrap">
+      <div class="card">
+        <div class="card-title">
+          <span>🔐 تسجيل الدخول — صيدليات عبدالعزيز</span>
+          <span class="badge badge-success">GPS مفعّل</span>
+        </div>
+
+        <div class="role-tabs">
+          <div class="role-tab active" data-role="employee" onclick="selectLoginRole('employee')">💊 صيدلي / موظف</div>
+          <div class="role-tab" data-role="driver" onclick="selectLoginRole('driver')">🛵 مندوب توصيل</div>
+          <div class="role-tab" data-role="manager" onclick="selectLoginRole('manager')">🛡️ الإدارة</div>
+        </div>
+
+        <div id="staffSelectGroup" class="form-group">
+          <label>اختر الاسم</label>
+          <select id="loginUserSelect"></select>
+        </div>
+
+        <div class="form-group">
+          <label id="pinLabel">الرمز السري (PIN)</label>
+          <input type="password" id="loginPinInput" inputmode="numeric" placeholder="أدخل الرمز السري" />
+        </div>
+
+        <button class="btn btn-primary btn-lg" onclick="handleLogin()">دخول النظام</button>
+
+        <div class="quick-demo">
+          <small style="color:var(--text-muted);font-weight:600;">⚡ دخول سريع للتجربة (اضغط للاختيار):</small>
+          <div class="demo-chips">
+            <button type="button" class="demo-chip" onclick="quickLogin('manager','', '1234')">🛡️ المدير (1234)</button>
+            <button type="button" class="demo-chip" onclick="quickLogin('employee','emp1', '1111')">💊 د. أحمد محمد (1111)</button>
+            <button type="button" class="demo-chip" onclick="quickLogin('employee','emp2', '2222')">💊 د. سارة علي (2222)</button>
+            <button type="button" class="demo-chip" onclick="quickLogin('driver','drv1', '5555')">🛵 المندوب كريم (5555)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. EMPLOYEE PORTAL (RESTRICTED) ==================== -->
+    <section id="employeeView" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>👋 أهلاً، <span id="empWelcomeName"></span></span>
+          <span class="badge badge-info" id="empAllowedLocBadge"></span>
+        </div>
+
+        <div class="clock-display">
+          <div class="clock-time" id="empClock">--:--:--</div>
+          <div id="empDate" style="font-size:13px;color:var(--text-muted);"></div>
+        </div>
+
+        <!-- GPS Status -->
+        <div id="empGpsBox" class="gps-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div>
+              <strong id="empGpsStatusTitle">جاري تحديد موقعك الجغرافي...</strong>
+              <div id="empGpsDetails" style="font-size:13px;color:var(--text-muted);margin-top:4px;">يرجى السماح بصلاحية الموقع (GPS)</div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="refreshUserGPS()">🔄 تحديث الموقع</button>
+          </div>
+
+          <!-- Simulation Helper -->
+          <div style="margin-top:10px;padding-top:10px;border-top:1px dashed #cbd5e1;display:flex;gap:6px;flex-wrap:wrap;">
+            <small style="width:100%;color:var(--text-muted);">محاكاة الموقع للتجربة:</small>
+            <button class="btn btn-outline btn-sm" onclick="simulateLocation('loc1')">📍 داخل الفرع 1</button>
+            <button class="btn btn-outline btn-sm" onclick="simulateLocation('loc2')">📍 داخل الفرع 2</button>
+            <button class="btn btn-outline btn-sm" onclick="simulateLocation('outside')">🚫 خارج النطاق</button>
+          </div>
+        </div>
+
+        <!-- Attendance Buttons (NO HOURS SHOWN) -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px;">
+          <button id="empCheckInBtn" class="btn btn-success btn-lg" onclick="recordAttendance('in')" disabled>✅ تسجيل حضور</button>
+          <button id="empCheckOutBtn" class="btn btn-danger btn-lg" onclick="recordAttendance('out')" disabled>🚪 تسجيل انصراف</button>
+        </div>
+
+        <div style="background:var(--surface-alt);padding:12px;border-radius:10px;border:1px solid var(--border);display:flex;justify-content:space-around;text-align:center;">
+          <div>
+            <small style="color:var(--text-muted);">وقت الحضور اليوم</small>
+            <div id="empTodayIn" style="font-weight:700;font-size:16px;margin-top:2px;">--:--</div>
+          </div>
+          <div style="width:1px;background:var(--border);"></div>
+          <div>
+            <small style="color:var(--text-muted);">وقت الانصراف اليوم</small>
+            <div id="empTodayOut" style="font-weight:700;font-size:16px;margin-top:2px;">--:--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Employee Requests to Manager -->
+      <div class="card">
+        <div class="card-title">
+          <span>📝 تقديم طلب للإدارة (إذن / تأخير / غياب)</span>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نوع الطلب</label>
+            <select id="empReqType">
+              <option value="إذن تأخير">إذن تأخير عن الوردية</option>
+              <option value="إذن انصراف مبكر">إذن انصراف مبكر</option>
+              <option value="طلب غياب">طلب إجازة / غياب</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" id="empReqDate" />
+          </div>
+          <div class="form-group">
+            <label>المدة (بالدقائق إن وجدت)</label>
+            <input type="number" id="empReqMinutes" placeholder="مثال: 30" value="30" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>سبب الطلب</label>
+          <input type="text" id="empReqReason" placeholder="اكتب سبب الإذن أو الغياب للإدارة..." />
+        </div>
+        <button class="btn btn-primary" onclick="submitStaffRequest('emp')">📤 إرسال الطلب للإدارة</button>
+
+        <h4 style="margin:18px 0 10px;font-size:14px;">طلباتي السابقة وحالتها:</h4>
+        <div id="empRequestsList"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. DELIVERY DRIVER PORTAL ==================== -->
+    <section id="driverView" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>🛵 بوابة مندوب الصيدلية: <span id="drvWelcomeName"></span></span>
+          <span class="badge badge-info" id="drvAllowedLocBadge"></span>
+        </div>
+
+        <!-- Shift & Geofence Check-in -->
+        <div id="drvGpsBox" class="gps-box">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <div>
+              <strong id="drvGpsStatusTitle">جاري تحديد الموقع...</strong>
+              <div id="drvGpsDetails" style="font-size:13px;color:var(--text-muted);margin-top:4px;"></div>
+            </div>
+            <button class="btn btn-outline btn-sm" onclick="refreshUserGPS()">🔄 تحديث GPS</button>
+          </div>
+          <div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-outline btn-sm" onclick="simulateLocation('loc1')">📍 فرع 1</button>
+            <button class="btn btn-outline btn-sm" onclick="simulateLocation('loc2')">📍 فرع 2</button>
+            <button class="btn btn-outline btn-sm" onclick="simulateLocation('outside')">🚫 خارج الصيدلية</button>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+          <button id="drvCheckInBtn" class="btn btn-success" onclick="recordAttendance('in')" disabled>✅ حضور وبدء الوردية</button>
+          <button id="drvCheckOutBtn" class="btn btn-danger" onclick="recordAttendance('out')" disabled>🏁 انصراف وإنهاء الوردية</button>
+        </div>
+
+        <!-- Live Status & Tracking Toggle -->
+        <div style="background:var(--surface-alt);padding:12px;border-radius:12px;border:1px solid var(--border);margin-bottom:12px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+            <strong>📡 البث المباشر للموقع:</strong>
+            <button id="drvLiveToggleBtn" class="btn btn-primary btn-sm" onclick="toggleDriverLiveBroadcast()">تشغيل التتبع الحي</button>
+          </div>
+          <label>حالتك الميدانية الحالية:</label>
+          <select id="drvStatusSelect" onchange="updateDriverStatus(this.value)">
+            <option value="available">🟢 متاح بالصيدلية لاستلام روشتات/طلبات</option>
+            <option value="delivering">🟡 في الطريق لتسليم طلب للعميل</option>
+            <option value="break">⚪ في استراحة</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Assigned Orders -->
+      <div class="card">
+        <div class="card-title">
+          <span>💊 طلبات التوصيل المسندة إليك</span>
+          <button class="btn btn-outline btn-sm" onclick="simulateDriverStep()">🧭 محاكاة التحرك خطوة</button>
+        </div>
+        <div id="drvOrdersList"></div>
+      </div>
+
+      <!-- Driver Requests -->
+      <div class="card">
+        <div class="card-title"><span>📝 تقديم طلب إذن / تأخير / غياب للإدارة</span></div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label>نوع الطلب</label>
+            <select id="drvReqType">
+              <option value="إذن تأخير">إذن تأخير</option>
+              <option value="إذن انصراف مبكر">إذن انصراف مبكر</option>
+              <option value="طلب غياب">طلب غياب</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>التاريخ</label>
+            <input type="date" id="drvReqDate" />
+          </div>
+          <div class="form-group">
+            <label>المدة (دقيقة)</label>
+            <input type="number" id="drvReqMinutes" value="30" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>السبب</label>
+          <input type="text" id="drvReqReason" placeholder="اكتب السبب..." />
+        </div>
+        <button class="btn btn-primary" onclick="submitStaffRequest('drv')">📤 إرسال الطلب للإدارة</button>
+        <div id="drvRequestsList" style="margin-top:14px;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. MANAGER DASHBOARD (FULL CONTROL) ==================== -->
+    <section id="managerView" class="hidden">
+      <div class="nav-tabs no-print">
+        <div class="nav-tab active" data-tab="attendanceTab" onclick="switchManagerTab('attendanceTab')">📋 الحضور والساعات</div>
+        <div class="nav-tab" data-tab="requestsTab" onclick="switchManagerTab('requestsTab')">📩 الطلبات والموافقات <span id="pendingReqBadge" class="badge badge-danger" style="margin-right:4px;">0</span></div>
+        <div class="nav-tab" data-tab="trackingTab" onclick="switchManagerTab('trackingTab')">🗺️ تتبع المناديب</div>
+        <div class="nav-tab" data-tab="payrollTab" onclick="switchManagerTab('payrollTab')">💰 حساب المرتبات</div>
+        <div class="nav-tab" data-tab="teamTab" onclick="switchManagerTab('teamTab')">👥 الصيادلة والمناديب</div>
+        <div class="nav-tab" data-tab="settingsTab" onclick="switchManagerTab('settingsTab')">⚙️ الفروع والإعدادات</div>
+      </div>
+
+      <!-- TAB 1: ATTENDANCE & HOURS -->
+      <div id="attendanceTab" class="mgr-tab">
+        <div class="kpi-grid" id="mgrKpis"></div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🕒 سجل الحضور والانصراف وإجمالي الساعات (خاص بالإدارة)</span>
+            <button class="btn btn-primary btn-sm" onclick="openManualAttendanceModal()">➕ تسجيل يدوي</button>
+          </div>
+          <div class="form-grid" style="margin-bottom:12px;">
+            <input type="date" id="filterAttDate" onchange="renderAttendanceTable()" />
+            <input type="text" id="filterAttSearch" placeholder="بحث بالاسم أو الفرع..." oninput="renderAttendanceTable()" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>التاريخ</th>
+                  <th>الفرع</th>
+                  <th>الحضور</th>
+                  <th>الانصراف</th>
+                  <th>إجمالي الساعات</th>
+                  <th>التأخير</th>
+                  <th>الإضافي</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: REQUESTS & APPROVALS -->
+      <div id="requestsTab" class="mgr-tab hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>📩 طلبات الإذن والتأخير والغياب</span>
+            <small style="color:var(--text-muted);">الموافقة تعفي الموظف تلقائياً من الخصم في الراتب</small>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الموظف / المندوب</th>
+                  <th>نوع الطلب</th>
+                  <th>التاريخ</th>
+                  <th>المدة</th>
+                  <th>السبب</th>
+                  <th>الحالة</th>
+                  <th>قرار المدير</th>
+                </tr>
+              </thead>
+              <tbody id="requestsTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: DELIVERY FLEET LIVE TRACKING -->
+      <div id="trackingTab" class="mgr-tab hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>🛰️ تتبع مناديب صيدليات عبدالعزيز وفروع الصيدلية</span>
+            <button id="fleetSimBtn" class="btn btn-warning btn-sm" onclick="toggleFleetSimulation()">▶️ تشغيل محاكاة حية للمناديب</button>
+          </div>
+
+          <!-- Interactive SVG Radar / Geospatial Map -->
+          <div class="radar-map" id="fleetRadarMap"></div>
+
+          <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:12px;">
+            <span>🔵 فرع الصيدلية 1</span>
+            <span>🟣 فرع الصيدلية 2</span>
+            <span>🟢 مندوب متاح</span>
+            <span>🟡 مندوب في توصيل</span>
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <!-- Active Drivers Status -->
+          <div class="card">
+            <div class="card-title"><span>🛵 حالة المناديب الآن</span></div>
+            <div id="mgrDriversCards"></div>
+          </div>
+
+          <!-- Assign New Delivery Order -->
+          <div class="card">
+            <div class="card-title"><span>➕ إسناد أوردر توصيل جديد</span></div>
+            <div class="form-group">
+              <label>اختر المندوب</label>
+              <select id="newOrderDriver"></select>
+            </div>
+            <div class="form-group">
+              <label>اسم العميل</label>
+              <input type="text" id="newOrderCustomer" placeholder="مثال: أ. محمد محمود" />
+            </div>
+            <div class="form-group">
+              <label>عنوان التوصيل</label>
+              <input type="text" id="newOrderAddress" placeholder="مثال: شارع المحطة - بجوار البنك" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>قيمة الأوردر (ج.م)</label>
+                <input type="number" id="newOrderAmount" value="250" />
+              </div>
+              <div class="form-group">
+                <label>عمولة المندوب (ج.م)</label>
+                <input type="number" id="newOrderCommission" value="20" />
+              </div>
+            </div>
+            <button class="btn btn-success" style="width:100%;" onclick="assignDeliveryOrder()">🚀 إرسال الأوردر للمندوب</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title"><span>📦 سجل أوردرات التوصيل</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الأوردر</th>
+                  <th>المندوب</th>
+                  <th>العميل والعنوان</th>
+                  <th>العمولة</th>
+                  <th>الحالة</th>
+                </tr>
+              </thead>
+              <tbody id="mgrOrdersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: PAYROLL -->
+      <div id="payrollTab" class="mgr-tab hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>💰 مسير المرتبات التلقائي — صيدليات عبدالعزيز</span>
+            <button class="btn btn-outline btn-sm" onclick="exportPayrollCSV()">📥 تصدير CSV</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الدور</th>
+                  <th>الراتب الأساسي</th>
+                  <th>أيام الحضور</th>
+                  <th>خصم التأخير/الغياب</th>
+                  <th>الإضافي والعمولات</th>
+                  <th>صافي المستحق</th>
+                  <th>قسيمة</th>
+                </tr>
+              </thead>
+              <tbody id="payrollTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 5: TEAM MANAGEMENT -->
+      <div id="teamTab" class="mgr-tab hidden">
+        <div class="card">
+          <div class="card-title">
+            <span>👥 إدارة الصيادلة والموظفين والمناديب</span>
+            <button class="btn btn-primary btn-sm" onclick="openStaffModal()">➕ إضافة فرد جديد</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>الاسم</th>
+                  <th>الدور</th>
+                  <th>الكود (PIN)</th>
+                  <th>الفرع المسموح</th>
+                  <th>الراتب الأساسي</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="teamTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 6: SETTINGS & DEPLOY -->
+      <div id="settingsTab" class="mgr-tab hidden">
+        <div class="card">
+          <div class="card-title"><span>⚕️ إعدادات صيدليات عبدالعزيز والورديات</span></div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>اسم المؤسسة</label>
+              <input type="text" id="setCompanyName" />
+            </div>
+            <div class="form-group">
+              <label>الرمز السري للإدارة (PIN)</label>
+              <input type="text" id="setManagerPin" />
+            </div>
+            <div class="form-group">
+              <label>بداية الوردية</label>
+              <input type="time" id="setStartTime" />
+            </div>
+            <div class="form-group">
+              <label>نهاية الوردية</label>
+              <input type="time" id="setEndTime" />
+            </div>
+            <div class="form-group">
+              <label>فترة السماح للتأخير (بالدقائق)</label>
+              <input type="number" id="setGraceMins" />
+            </div>
+            <div class="form-group">
+              <label>أيام العمل الشهرية (لحساب اليومية)</label>
+              <input type="number" id="setWorkDays" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Two Pharmacy Locations -->
+        <div class="form-grid">
+          <div class="card">
+            <div class="card-title">
+              <span>📍 فرع الصيدلية الأول</span>
+              <button class="btn btn-outline btn-sm" onclick="captureCurrentGPSForLocation(1)">📡 التقط موقعي الحالي</button>
+            </div>
+            <div class="form-group">
+              <label>اسم الفرع الأول</label>
+              <input type="text" id="setLoc1Name" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>خط العرض (Latitude)</label>
+                <input type="number" step="any" id="setLoc1Lat" />
+              </div>
+              <div class="form-group">
+                <label>خط الطول (Longitude)</label>
+                <input type="number" step="any" id="setLoc1Lng" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>نطاق السماح (بالمتر)</label>
+              <input type="number" id="setLoc1Radius" />
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-title">
+              <span>📍 فرع الصيدلية الثاني</span>
+              <button class="btn btn-outline btn-sm" onclick="captureCurrentGPSForLocation(2)">📡 التقط موقعي الحالي</button>
+            </div>
+            <div class="form-group">
+              <label>اسم الفرع الثاني</label>
+              <input type="text" id="setLoc2Name" />
+            </div>
+            <div class="form-grid">
+              <div class="form-group">
+                <label>خط العرض (Latitude)</label>
+                <input type="number" step="any" id="setLoc2Lat" />
+              </div>
+              <div class="form-group">
+                <label>خط الطول (Longitude)</label>
+                <input type="number" step="any" id="setLoc2Lng" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label>نطاق السماح (بالمتر)</label>
+              <input type="number" id="setLoc2Radius" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <button class="btn btn-success btn-lg" onclick="saveSettings()">💾 حفظ جميع الإعدادات</button>
+        </div>
+
+        <!-- Export Ready-to-Deploy HTML -->
+        <div class="card" style="border:2px solid var(--primary);">
+          <div class="card-title"><span>🚀 تصدير نسخة جاهزة للنشر للموظفين (index.html)</span></div>
+          <p style="font-size:13px;color:var(--text-muted);margin-bottom:12px;">
+            بعد ضبط إحداثيات فرعَي صيدليات عبدالعزيز وإضافة أسماء الصيادلة والمناديب وأكوادهم، اضغط الزر بالأسفل لتحميل ملف <strong>index.html</strong> مدمج فيه بياناتك جاهزاً للرفع على <strong>tiiny.host</strong> وإرسال الرابط للفريق.
+          </p>
+          <button class="btn btn-primary btn-lg" onclick="exportStandaloneHTML()">📦 تحميل نسخة صيدليات عبدالعزيز (index.html)</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Add/Edit Staff Modal -->
+  <div id="staffModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-title">
+        <span id="staffModalTitle">➕ إضافة صيدلي / موظف / مندوب</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('staffModal')">✖</button>
+      </div>
+      <input type="hidden" id="editStaffId" />
+      <div class="form-group">
+        <label>الاسم بالكامل</label>
+        <input type="text" id="staffNameInput" placeholder="مثال: د. أحمد سامي" />
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>نوع الحساب</label>
+          <select id="staffRoleInput">
+            <option value="employee">💊 صيدلي / موظف</option>
+            <option value="driver">🛵 مندوب توصيل</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>الكود السري (PIN)</label>
+          <input type="text" id="staffPinInput" placeholder="مثال: 7777" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label>فرع العمل المسموح للحضور</label>
+        <select id="staffLocationInput">
+          <option value="both">📍 كلا الفرعين (الفرع 1 أو الفرع 2)</option>
+          <option value="loc1">📍 الفرع الأول فقط</option>
+          <option value="loc2">📍 الفرع الثاني فقط</option>
+        </select>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>الراتب الشهري الأساسي (ج.م)</label>
+          <input type="number" id="staffSalaryInput" value="6000" />
+        </div>
+        <div class="form-group">
+          <label>أجر الساعة الإضافية (ج.م)</label>
+          <input type="number" id="staffOvertimeInput" value="40" />
+        </div>
+      </div>
+      <button class="btn btn-primary btn-lg" onclick="saveStaffMember()">حفظ البيانات</button>
+    </div>
+  </div>
+
+  <!-- Manual Attendance Modal -->
+  <div id="manualAttModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-title">
+        <span>🕒 تسجيل / تعديل حضور يدوي</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('manualAttModal')">✖</button>
+      </div>
+      <div class="form-group">
+        <label>الموظف / المندوب</label>
+        <select id="manAttUser"></select>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>التاريخ</label>
+          <input type="date" id="manAttDate" />
+        </div>
+        <div class="form-group">
+          <label>الفرع</label>
+          <select id="manAttLoc">
+            <option value="loc1">الفرع الأول</option>
+            <option value="loc2">الفرع الثاني</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>وقت الحضور</label>
+          <input type="time" id="manAttIn" value="09:00" />
+        </div>
+        <div class="form-group">
+          <label>وقت الانصراف</label>
+          <input type="time" id="manAttOut" value="17:00" />
+        </div>
+      </div>
+      <button class="btn btn-success btn-lg" onclick="saveManualAttendance()">حفظ السجل</button>
+    </div>
+  </div>
+
+  <!-- Payslip Modal -->
+  <div id="payslipModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-title no-print">
+        <span>🧾 قسيمة راتب تفصيلية</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('payslipModal')">✖</button>
+      </div>
+      <div id="payslipContent"></div>
+      <button class="btn btn-primary btn-lg no-print" style="margin-top:14px;" onclick="window.print()">🖨️ طباعة / حفظ PDF</button>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div id="installModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="card-title">
+        <span>📲 تشغيل وتثبيت التطبيق على الموبايل</span>
+        <button class="btn btn-outline btn-sm" onclick="closeModal('installModal')">✖</button>
+      </div>
+      <div style="font-size:13px;line-height:1.7;">
+        <p><strong>1. الحصول على رابط للموظفين (في 30 ثانية):</strong></p>
+        <p style="margin-bottom:10px;color:var(--text-muted);">افتح موقع <strong>tiiny.host</strong> في Chrome، وارفع ملف <strong>index.html</strong> لتحصل على رابط مباشر ترسله لفريق صيدليات عبدالعزيز على واتساب.</p>
+        <p><strong>2. التثبيت على هواتف الأندرويد (Chrome):</strong></p>
+        <p style="margin-bottom:10px;color:var(--text-muted);">افتح الرابط في Google Chrome $\leftarrow$ اضغط على الثلاث نقاط بالأعلى (⋮) $\leftarrow$ اختر <strong>الإضافة إلى الشاشة الرئيسية (Add to Home screen)</strong>.</p>
+        <p><strong>3. التثبيت على هواتف الآيفون (Safari):</strong></p>
+        <p style="color:var(--text-muted);">افتح الرابط في Safari $\leftarrow$ اضغط زر المشاركة بالأسفل $\leftarrow$ اختر <strong>إضافة إلى الصفحة الرئيسية</strong>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script id="appStateScript">
+    const TODAY = new Date().toISOString().split('T')[0];
+
+    const DEFAULT_STATE = {
+      settings: {
+        companyName: "صيدليات عبدالعزيز | Abdulaziz Pharmacies",
+        managerPin: "1234",
+        startTime: "09:00",
+        endTime: "17:00",
+        graceMins: 15,
+        workDays: 26,
+        loc1: { name: "صيدليات عبدالعزيز - الفرع الأول (شارع المجلس البلدي)", lat: 30.730013, lng: 31.787734, radius: 150 },
+        loc2: { name: "صيدليات عبدالعزيز - الفرع الثاني (البيروم)", lat: 30.730138, lng: 31.792859, radius: 150 }
+      },
+      staff: [
+        { id: "emp1", name: "د. أحمد محمد", role: "employee", pin: "1111", allowedLoc: "both", baseSalary: 7500, overtimeRate: 50 },
+        { id: "emp2", name: "د. سارة علي", role: "employee", pin: "2222", allowedLoc: "loc1", baseSalary: 7200, overtimeRate: 48 },
+        { id: "emp3", name: "محمود حسن", role: "employee", pin: "3333", allowedLoc: "loc2", baseSalary: 5500, overtimeRate: 35 },
+        { id: "emp4", name: "نورا خالد", role: "employee", pin: "4444", allowedLoc: "both", baseSalary: 6000, overtimeRate: 40 },
+        { id: "drv1", name: "كريم محمود", role: "driver", pin: "5555", allowedLoc: "both", baseSalary: 4800, overtimeRate: 30, liveTracking: true, status: "delivering", lat: 30.7306, lng: 31.7902 },
+        { id: "drv2", name: "طارق عادل", role: "driver", pin: "6666", allowedLoc: "both", baseSalary: 4800, overtimeRate: 30, liveTracking: true, status: "available", lat: 30.730138, lng: 31.792859 }
+      ],
+      attendance: [
+        { id: "att1", userId: "emp1", date: TODAY, locKey: "loc1", checkIn: "09:04", checkOut: "", lat: 30.730013, lng: 31.787734 },
+        { id: "att2", userId: "emp2", date: TODAY, locKey: "loc1", checkIn: "09:25", checkOut: "", lat: 30.730013, lng: 31.787734 },
+        { id: "att3", userId: "drv1", date: TODAY, locKey: "loc1", checkIn: "08:55", checkOut: "", lat: 30.730013, lng: 31.787734 }
+      ],
+      requests: [
+        { id: "req1", userId: "emp2", type: "إذن تأخير", date: TODAY, minutes: 30, reason: "ظروف مواصلات", status: "pending" }
+      ],
+      orders: [
+        { id: "RX-101", driverId: "drv1", customer: "أ. خالد إبراهيم", address: "شارع المحطة - عمارة 14", amount: 340, commission: 20, status: "delivering", destLat: 30.7312, destLng: 31.7915 },
+        { id: "RX-102", driverId: "drv2", customer: "د. هبة يوسف", address: "شارع الجمهورية - برج النور", amount: 210, commission: 20, status: "delivered", destLat: 30.7308, destLng: 31.7940 }
+      ]
+    };
+
+    const STORAGE_KEY = 'abdulaziz_pharmacies_hr_v1';
+    let state = loadState();
+    let currentUser = null;
+    let selectedLoginRole = 'employee';
+    let userCoords = null;
+    let fleetSimInterval = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) return JSON.parse(saved);
+      } catch (e) {}
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._timer);
+      t._timer = setTimeout(() => { t.style.display = 'none'; }, 3000);
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    // ==================== Haversine Distance ====================
+    function calcDistanceMeters(lat1, lon1, lat2, lon2) {
+      const R = 6371000;
+      const toRad = d => d * Math.PI / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return Math.round(R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a)));
+    }
+
+    function checkGeofence(staffMember, coords) {
+      if (!coords) return { allowed: false, matchedLocKey: null, summary: "لم يتم تحديد الموقع الجغرافي بعد" };
+      const { loc1, loc2 } = state.settings;
+      const perm = staffMember.allowedLoc || 'both';
+      const d1 = calcDistanceMeters(coords.lat, coords.lng, loc1.lat, loc1.lng);
+      const d2 = calcDistanceMeters(coords.lat, coords.lng, loc2.lat, loc2.lng);
+
+      if ((perm === 'both' || perm === 'loc1') && d1 <= loc1.radius) {
+        return { allowed: true, matchedLocKey: 'loc1', summary: `أنت داخل نطاق (${loc1.name}) — المسافة: ${d1} متر` };
+      }
+      if ((perm === 'both' || perm === 'loc2') && d2 <= loc2.radius) {
+        return { allowed: true, matchedLocKey: 'loc2', summary: `أنت داخل نطاق (${loc2.name}) — المسافة: ${d2} متر` };
+      }
+
+      let distMsg = [];
+      if (perm === 'both' || perm === 'loc1') distMsg.push(`${loc1.name}: ${d1}م (المسموح ${loc1.radius}م)`);
+      if (perm === 'both' || perm === 'loc2') distMsg.push(`${loc2.name}: ${d2}م (المسموح ${loc2.radius}م)`);
+      return { allowed: false, matchedLocKey: null, summary: `خارج نطاق الصيدلية — ${distMsg.join(' | ')}` };
+    }
+
+    function getLocLabel(key) {
+      if (key === 'loc1') return state.settings.loc1.name;
+      if (key === 'loc2') return state.settings.loc2.name;
+      return 'كلا الفرعين (1 أو 2)';
+    }
+
+    // ==================== Login Flow ====================
+    function selectLoginRole(role) {
+      selectedLoginRole = role;
+      document.querySelectorAll('.role-tab').forEach(el => {
+        el.classList.toggle('active', el.dataset.role === role);
+      });
+      const selectGroup = document.getElementById('staffSelectGroup');
+      const selectEl = document.getElementById('loginUserSelect');
+      if (role === 'manager') {
+        selectGroup.classList.add('hidden');
+        document.getElementById('pinLabel').textContent = 'الرمز السري للإدارة (PIN)';
+      } else {
+        selectGroup.classList.remove('hidden');
+        document.getElementById('pinLabel').textContent = 'الكود الخاص بك (PIN)';
+        const list = state.staff.filter(s => s.role === role);
+        selectEl.innerHTML = list.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      }
+    }
+
+    function quickLogin(role, id, pin) {
+      selectLoginRole(role);
+      if (id) document.getElementById('loginUserSelect').value = id;
+      document.getElementById('loginPinInput').value = pin;
+      handleLogin();
+    }
+
+    function handleLogin() {
+      const pin = document.getElementById('loginPinInput').value.trim();
+      if (selectedLoginRole === 'manager') {
+        if (pin !== state.settings.managerPin) {
+          showToast('❌ الرمز السري للإدارة غير صحيح');
+          return;
+        }
+        currentUser = { role: 'manager' };
+        enterApp();
+        return;
+      }
+
+      const userId = document.getElementById('loginUserSelect').value;
+      const member = state.staff.find(s => s.id === userId && s.role === selectedLoginRole);
+      if (!member || member.pin !== pin) {
+        showToast('❌ الكود السري غير صحيح');
+        return;
+      }
+      currentUser = { role: member.role, id: member.id };
+      enterApp();
+    }
+
+    function logout() {
+      currentUser = null;
+      clearInterval(fleetSimInterval);
+      document.getElementById('loginPinInput').value = '';
+      document.getElementById('logoutBtn').classList.add('hidden');
+      document.getElementById('employeeView').classList.add('hidden');
+      document.getElementById('driverView').classList.add('hidden');
+      document.getElementById('managerView').classList.add('hidden');
+      document.getElementById('loginView').classList.remove('hidden');
+    }
+
+    function enterApp() {
+      document.getElementById('headerCompanyName').textContent = state.settings.companyName;
+      document.getElementById('loginView').classList.add('hidden');
+      document.getElementById('logoutBtn').classList.remove('hidden');
+
+      if (currentUser.role === 'employee') {
+        document.getElementById('employeeView').classList.remove('hidden');
+        initEmployeePortal();
+      } else if (currentUser.role === 'driver') {
+        document.getElementById('driverView').classList.remove('hidden');
+        initDriverPortal();
+      } else {
+        document.getElementById('managerView').classList.remove('hidden');
+        initManagerDashboard();
+      }
+    }
+
+    // ==================== GPS & Attendance (Employee & Driver) ====================
+    function refreshUserGPS() {
+      if (!navigator.geolocation) {
+        showToast('المتصفح لا يدعم GPS، استخدم أزرار المحاكاة للتجربة');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          userCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          updateStaffGeofenceUI();
+          showToast('✅ تم تحديث موقعك الجغرافي بنجاح');
+        },
+        () => {
+          showToast('⚠️ تعذر الوصول للـ GPS تلقائياً، تأكد من تفعيل الموقع أو استخدم المحاكاة');
+          updateStaffGeofenceUI();
+        },
+        { enableHighAccuracy: true, timeout: 8000 }
+      );
+    }
+
+    function simulateLocation(target) {
+      const { loc1, loc2 } = state.settings;
+      if (target === 'loc1') userCoords = { lat: loc1.lat, lng: loc1.lng };
+      else if (target === 'loc2') userCoords = { lat: loc2.lat, lng: loc2.lng };
+      else userCoords = { lat: loc1.lat + 0.05, lng: loc1.lng + 0.05 };
+      updateStaffGeofenceUI();
+    }
+
+    function updateStaffGeofenceUI() {
+      if (!currentUser || currentUser.role === 'manager') return;
+      const member = state.staff.find(s => s.id === currentUser.id);
+      const res = checkGeofence(member, userCoords);
+      const todayRec = state.attendance.find(a => a.userId === member.id && a.date === TODAY);
+
+      const prefix = currentUser.role === 'employee' ? 'emp' : 'drv';
+      const box = document.getElementById(`${prefix}GpsBox`);
+      const title = document.getElementById(`${prefix}GpsStatusTitle`);
+      const details = document.getElementById(`${prefix}GpsDetails`);
+      const inBtn = document.getElementById(`${prefix}CheckInBtn`);
+      const outBtn = document.getElementById(`${prefix}CheckOutBtn`);
+
+      box.classList.remove('in-range', 'out-range');
+      box.classList.add(res.allowed ? 'in-range' : 'out-range');
+      title.textContent = res.allowed ? '✅ موقعك مطابق لنطاق الصيدلية' : '🚫 أنت خارج نطاق الصيدلية المسموح';
+      details.textContent = res.summary;
+
+      inBtn.disabled = !res.allowed || Boolean(todayRec && todayRec.checkIn);
+      outBtn.disabled = !res.allowed || !todayRec || !todayRec.checkIn || Boolean(todayRec.checkOut);
+
+      if (prefix === 'emp') {
+        document.getElementById('empTodayIn').textContent = todayRec?.checkIn || '--:--';
+        document.getElementById('empTodayOut').textContent = todayRec?.checkOut || '--:--';
+      }
+    }
+
+    function recordAttendance(type) {
+      const member = state.staff.find(s => s.id === currentUser.id);
+      const geo = checkGeofence(member, userCoords);
+      if (!geo.allowed) {
+        showToast('🚫 لا يمكن التسجيل خارج نطاق الصيدلية المحدد');
+        return;
+      }
+      const nowTime = new Date().toTimeString().slice(0, 5);
+      let rec = state.attendance.find(a => a.userId === member.id && a.date === TODAY);
+
+      if (type === 'in') {
+        if (rec) return;
+        rec = {
+          id: 'att_' + Date.now(),
+          userId: member.id,
+          date: TODAY,
+          locKey: geo.matchedLocKey,
+          checkIn: nowTime,
+          checkOut: '',
+          lat: userCoords.lat,
+          lng: userCoords.lng
+        };
+        state.attendance.push(rec);
+        showToast(`✅ تم تسجيل حضورك بنجاح في ${getLocLabel(geo.matchedLocKey)}`);
+      } else {
+        if (!rec || rec.checkOut) return;
+        rec.checkOut = nowTime;
+        showToast('✅ تم تسجيل انصرافك بنجاح');
+      }
+      saveState();
+      updateStaffGeofenceUI();
+    }
+
+    function initEmployeePortal() {
+      const member = state.staff.find(s => s.id === currentUser.id);
+      document.getElementById('empWelcomeName').textContent = member.name;
+      document.getElementById('empAllowedLocBadge').textContent = getLocLabel(member.allowedLoc);
+      document.getElementById('empReqDate').value = TODAY;
+      renderStaffRequestsList('emp');
+      refreshUserGPS();
+    }
+
+    function initDriverPortal() {
+      const member = state.staff.find(s => s.id === currentUser.id);
+      document.getElementById('drvWelcomeName').textContent = member.name;
+      document.getElementById('drvAllowedLocBadge').textContent = getLocLabel(member.allowedLoc);
+      document.getElementById('drvReqDate').value = TODAY;
+      document.getElementById('drvStatusSelect').value = member.status || 'available';
+      renderDriverOrders();
+      renderStaffRequestsList('drv');
+      refreshUserGPS();
+    }
+
+    function toggleDriverLiveBroadcast() {
+      const member = state.staff.find(s => s.id === currentUser.id);
+      member.liveTracking = !member.liveTracking;
+      saveState();
+      document.getElementById('drvLiveToggleBtn').textContent = member.liveTracking ? '🟢 البث نشط (إيقاف)' : 'تشغيل التتبع الحي';
+      showToast(member.liveTracking ? '📡 تم تفعيل البث المباشر لموقعك للإدارة' : 'تم إيقاف البث المباشر');
+    }
+
+    function updateDriverStatus(val) {
+      const member = state.staff.find(s => s.id === currentUser.id);
+      member.status = val;
+      saveState();
+      showToast('✅ تم تحديث حالتك الميدانية');
+    }
+
+    function renderDriverOrders() {
+      const myOrders = state.orders.filter(o => o.driverId === currentUser.id);
+      const el = document.getElementById('drvOrdersList');
+      if (!myOrders.length) {
+        el.innerHTML = '<p style="color:var(--text-muted);font-size:13px;">لا توجد أوردرات توصيل مسندة إليك حالياً.</p>';
+        return;
+      }
+      el.innerHTML = myOrders.map(o => `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--surface-alt);">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+            <strong>${o.id} — ${o.customer}</strong>
+            <span class="badge ${o.status === 'delivered' ? 'badge-success' : 'badge-warning'}">
+              ${o.status === 'delivered' ? 'تم التسليم' : o.status === 'delivering' ? 'جاري التوصيل' : 'جاهز للاستلام'}
+            </span>
+          </div>
+          <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">📍 ${o.address} | التحصيل: ${o.amount} ج.م</div>
+          ${o.status !== 'delivered' ? `
+            <div style="display:flex;gap:8px;">
+              <button class="btn btn-warning btn-sm" onclick="advanceOrderStatus('${o.id}', 'delivering')">🚚 جاري التوصيل</button>
+              <button class="btn btn-success btn-sm" onclick="advanceOrderStatus('${o.id}', 'delivered')">✅ تم التسليم للعميل</button>
+            </div>
+          ` : ''}
+        </div>
+      `).join('');
+    }
+
+    function advanceOrderStatus(orderId, newStatus) {
+      const ord = state.orders.find(o => o.id === orderId);
+      if (ord) {
+        ord.status = newStatus;
+        saveState();
+        renderDriverOrders();
+        showToast('✅ تم تحديث حالة الأوردر');
+      }
+    }
+
+    function simulateDriverStep() {
+      const member = state.staff.find(s => s.id === currentUser.id);
+      member.lat = (member.lat || state.settings.loc1.lat) + 0.0012;
+      member.lng = (member.lng || state.settings.loc1.lng) + 0.0012;
+      saveState();
+      showToast('🧭 تم إرسال إحداثيات تحرك جديدة للإدارة');
+    }
+
+    // ==================== Staff Requests ====================
+    function submitStaffRequest(prefix) {
+      const type = document.getElementById(`${prefix}ReqType`).value;
+      const date = document.getElementById(`${prefix}ReqDate`).value;
+      const minutes = Number(document.getElementById(`${prefix}ReqMinutes`).value) || 0;
+      const reason = document.getElementById(`${prefix}ReqReason`).value.trim();
+      if (!date || !reason) {
+        showToast('⚠️ يرجى إدخال التاريخ وسبب الطلب');
+        return;
+      }
+      state.requests.unshift({
+        id: 'req_' + Date.now(),
+        userId: currentUser.id,
+        type,
+        date,
+        minutes,
+        reason,
+        status: 'pending'
+      });
+      saveState();
+      document.getElementById(`${prefix}ReqReason`).value = '';
+      renderStaffRequestsList(prefix);
+      showToast('✅ تم إرسال طلبك للإدارة بنجاح');
+    }
+
+    function renderStaffRequestsList(prefix) {
+      const list = state.requests.filter(r => r.userId === currentUser.id);
+      const container = document.getElementById(`${prefix}RequestsList`);
+      if (!list.length) {
+        container.innerHTML = '<small style="color:var(--text-muted);">لا توجد طلبات مسجلة.</small>';
+        return;
+      }
+      container.innerHTML = list.map(r => {
+        const badge = r.status === 'approved'
+          ? '<span class="badge badge-success">تمت الموافقة</span>'
+          : r.status === 'rejected'
+          ? '<span class="badge badge-danger">مرفوض</span>'
+          : '<span class="badge badge-warning">قيد مراجعة الإدارة</span>';
+        return `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:10px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px;">
+            <div>
+              <strong>${r.type}</strong> <small style="color:var(--text-muted);">(${r.date})</small>
+              <div style="font-size:12px;color:var(--text-muted);">${r.reason}</div>
+            </div>
+            ${badge}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== MANAGER DASHBOARD ====================
+    function initManagerDashboard() {
+      document.getElementById('filterAttDate').value = TODAY;
+      renderManagerKPIs();
+      renderAttendanceTable();
+      renderRequestsTable();
+      renderTrackingTab();
+      renderPayrollTable();
+      renderTeamTable();
+      loadSettingsForm();
+    }
+
+    function switchManagerTab(tabId) {
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.toggle('active', t.dataset.tab === tabId));
+      document.querySelectorAll('.mgr-tab').forEach(sec => sec.classList.add('hidden'));
+      document.getElementById(tabId).classList.remove('hidden');
+      if (tabId === 'trackingTab') renderTrackingTab();
+      if (tabId === 'payrollTab') renderPayrollTable();
+    }
+
+    function parseMinutes(timeStr) {
+      if (!timeStr) return null;
+      const [h, m] = timeStr.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function calcAttendanceMetrics(rec) {
+      const startM = parseMinutes(state.settings.startTime);
+      const endM = parseMinutes(state.settings.endTime);
+      const inM = parseMinutes(rec.checkIn);
+      const outM = parseMinutes(rec.checkOut);
+
+      let lateMins = 0;
+      if (inM !== null && inM > startM + Number(state.settings.graceMins)) {
+        lateMins = inM - startM;
+      }
+
+      const hasApprovedExcuse = state.requests.some(
+        r => r.userId === rec.userId && r.date === rec.date && r.status === 'approved'
+      );
+      if (hasApprovedExcuse) lateMins = 0;
+
+      let workedMins = 0;
+      let overtimeMins = 0;
+      if (inM !== null && outM !== null && outM > inM) {
+        workedMins = outM - inM;
+        if (outM > endM) overtimeMins = outM - endM;
+      } else if (inM !== null && !outM) {
+        const nowM = new Date().getHours() * 60 + new Date().getMinutes();
+        if (rec.date === TODAY && nowM > inM) workedMins = nowM - inM;
+      }
+
+      return {
+        hoursStr: workedMins > 0 ? `${Math.floor(workedMins / 60)}س ${workedMins % 60}د` : '--',
+        lateMins,
+        overtimeMins,
+        excused: hasApprovedExcuse
+      };
+    }
+
+    function renderManagerKPIs() {
+      const totalStaff = state.staff.length;
+      const presentToday = state.attendance.filter(a => a.date === TODAY).length;
+      const pendingReqs = state.requests.filter(r => r.status === 'pending').length;
+      const activeDrivers = state.staff.filter(s => s.role === 'driver' && s.liveTracking).length;
+
+      document.getElementById('pendingReqBadge').textContent = pendingReqs;
+      document.getElementById('mgrKpis').innerHTML = `
+        <div class="kpi-card"><div class="kpi-label">فريق صيدليات عبدالعزيز</div><div class="kpi-val">${totalStaff}</div></div>
+        <div class="kpi-card"><div class="kpi-label">الحاضرون اليوم</div><div class="kpi-val" style="color:var(--success);">${presentToday}</div></div>
+        <div class="kpi-card"><div class="kpi-label">طلبات بانتظار قرارك</div><div class="kpi-val" style="color:var(--warning);">${pendingReqs}</div></div>
+        <div class="kpi-card"><div class="kpi-label">مناديب نشطون الآن</div><div class="kpi-val" style="color:var(--accent);">${activeDrivers}</div></div>
+      `;
+    }
+
+    function renderAttendanceTable() {
+      const fDate = document.getElementById('filterAttDate').value;
+      const fSearch = document.getElementById('filterAttSearch').value.trim().toLowerCase();
+      const rows = state.attendance.filter(a => {
+        const u = state.staff.find(s => s.id === a.userId);
+        if (!u) return false;
+        const locName = getLocLabel(a.locKey).toLowerCase();
+        const matchDate = !fDate || a.date === fDate;
+        const matchText = !fSearch || u.name.toLowerCase().includes(fSearch) || locName.includes(fSearch);
+        return matchDate && matchText;
+      });
+
+      document.getElementById('attendanceTableBody').innerHTML = rows.map(rec => {
+        const u = state.staff.find(s => s.id === rec.userId);
+        const m = calcAttendanceMetrics(rec);
+        return `
+          <tr>
+            <td><strong>${u.name}</strong><br><small style="color:var(--text-muted);">${u.role === 'driver' ? 'مندوب توصيل' : 'صيدلي / موظف'}</small></td>
+            <td>${rec.date}</td>
+            <td><span class="badge badge-info">${getLocLabel(rec.locKey)}</span></td>
+            <td>${rec.checkIn || '--'}</td>
+            <td>${rec.checkOut || '<span class="badge badge-warning">على رأس العمل</span>'}</td>
+            <td><strong>${m.hoursStr}</strong></td>
+            <td>${m.excused ? '<span class="badge badge-success">معفى بإذن</span>' : (m.lateMins > 0 ? `<span class="badge badge-danger">${m.lateMins} د</span>` : '0 د')}</td>
+            <td>${m.overtimeMins > 0 ? `<span class="badge badge-success">${m.overtimeMins} د</span>` : '0 د'}</td>
+            <td><button class="btn btn-danger btn-sm" onclick="deleteAttendance('${rec.id}')">حذف</button></td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--text-muted);">لا توجد سجلات مطابقة</td></tr>';
+    }
+
+    function deleteAttendance(id) {
+      state.attendance = state.attendance.filter(a => a.id !== id);
+      saveState();
+      renderAttendanceTable();
+      renderManagerKPIs();
+    }
+
+    function openManualAttendanceModal() {
+      document.getElementById('manAttUser').innerHTML = state.staff.map(s => `<option value="${s.id}">${s.name}</option>`).join('');
+      document.getElementById('manAttDate').value = TODAY;
+      openModal('manualAttModal');
+    }
+
+    function saveManualAttendance() {
+      const userId = document.getElementById('manAttUser').value;
+      const date = document.getElementById('manAttDate').value;
+      const locKey = document.getElementById('manAttLoc').value;
+      const checkIn = document.getElementById('manAttIn').value;
+      const checkOut = document.getElementById('manAttOut').value;
+      state.attendance.push({ id: 'att_' + Date.now(), userId, date, locKey, checkIn, checkOut });
+      saveState();
+      closeModal('manualAttModal');
+      renderAttendanceTable();
+      renderManagerKPIs();
+      showToast('✅ تم إضافة السجل اليدوي');
+    }
+
+    // ==================== Requests Approval ====================
+    function renderRequestsTable() {
+      document.getElementById('requestsTableBody').innerHTML = state.requests.map(r => {
+        const u = state.staff.find(s => s.id === r.userId);
+        const statusBadge = r.status === 'approved'
+          ? '<span class="badge badge-success">موافق عليه</span>'
+          : r.status === 'rejected'
+          ? '<span class="badge badge-danger">مرفوض</span>'
+          : '<span class="badge badge-warning">معلق</span>';
+        return `
+          <tr>
+            <td><strong>${u ? u.name : 'غير معروف'}</strong></td>
+            <td>${r.type}</td>
+            <td>${r.date}</td>
+            <td>${r.minutes} دقيقة</td>
+            <td>${r.reason}</td>
+            <td>${statusBadge}</td>
+            <td>
+              <button class="btn btn-success btn-sm" onclick="decideRequest('${r.id}', 'approved')">✅ موافقة</button>
+              <button class="btn btn-danger btn-sm" onclick="decideRequest('${r.id}', 'rejected')">❌ رفض</button>
+            </td>
+          </tr>
+        `;
+      }).join('') || '<tr><td colspan="7" style="text-align:center;color:var(--text-muted);">لا توجد طلبات</td></tr>';
+    }
+
+    function decideRequest(reqId, decision) {
+      const req = state.requests.find(r => r.id === reqId);
+      if (req) {
+        req.status = decision;
+        saveState();
+        renderRequestsTable();
+        renderAttendanceTable();
+        renderManagerKPIs();
+        showToast(decision === 'approved' ? '✅ تمت الموافقة وإعفاء الموظف من الخصم' : '❌ تم رفض الطلب');
+      }
+    }
+
+    // ==================== Delivery Tracking ====================
+    function renderTrackingTab() {
+      const drivers = state.staff.filter(s => s.role === 'driver');
+      document.getElementById('newOrderDriver').innerHTML = drivers.map(d => `<option value="${d.id}">${d.name}</option>`).join('');
+
+      document.getElementById('mgrDriversCards').innerHTML = drivers.map(d => `
+        <div style="border:1px solid var(--border);border-radius:10px;padding:10px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <strong>🛵 ${d.name}</strong>
+            <div style="font-size:12px;color:var(--text-muted);">إحداثيات: ${(d.lat || 30.73).toFixed(4)}, ${(d.lng || 31.79).toFixed(4)}</div>
+          </div>
+          <span class="badge ${d.status === 'available' ? 'badge-success' : d.status === 'delivering' ? 'badge-warning' : 'badge-gray'}">
+            ${d.status === 'available' ? 'متاح بالصيدلية' : d.status === 'delivering' ? 'في توصيل' : 'استراحة'}
+          </span>
+        </div>
+      `).join('');
+
+      document.getElementById('mgrOrdersTableBody').innerHTML = state.orders.map(o => {
+        const d = state.staff.find(s => s.id === o.driverId);
+        return `
+          <tr>
+            <td><strong>${o.id}</strong></td>
+            <td>${d ? d.name : '-'}</td>
+            <td>${o.customer}<br><small style="color:var(--text-muted);">${o.address}</small></td>
+            <td>${o.commission} ج.م</td>
+            <td><span class="badge ${o.status === 'delivered' ? 'badge-success' : 'badge-warning'}">${o.status === 'delivered' ? 'تم التسليم' : 'جاري التوصيل'}</span></td>
+          </tr>
+        `;
+      }).join('');
+
+      renderFleetRadarMap();
+    }
+
+    function renderFleetRadarMap() {
+      const { loc1, loc2 } = state.settings;
+      const drivers = state.staff.filter(s => s.role === 'driver');
+
+      const points = [
+        { lat: loc1.lat, lng: loc1.lng },
+        { lat: loc2.lat, lng: loc2.lng },
+        ...drivers.map(d => ({ lat: d.lat || loc1.lat, lng: d.lng || loc1.lng }))
+      ];
+      const minLat = Math.min(...points.map(p => p.lat)) - 0.006;
+      const maxLat = Math.max(...points.map(p => p.lat)) + 0.006;
+      const minLng = Math.min(...points.map(p => p.lng)) - 0.006;
+      const maxLng = Math.max(...points.map(p => p.lng)) + 0.006;
+
+      const toXY = (lat, lng) => {
+        const x = 80 + ((lng - minLng) / (maxLng - minLng || 1)) * 640;
+        const y = 300 - ((lat - minLat) / (maxLat - minLat || 1)) * 240;
+        return { x: Math.round(x), y: Math.round(y) };
+      };
+
+      const p1 = toXY(loc1.lat, loc1.lng);
+      const p2 = toXY(loc2.lat, loc2.lng);
+
+      const driverPins = drivers.map(d => {
+        const pos = toXY(d.lat || loc1.lat, d.lng || loc1.lng);
+        const color = d.status === 'available' ? '#10b981' : d.status === 'delivering' ? '#f59e0b' : '#94a3b8';
+        return `
+          <g transform="translate(${pos.x}, ${pos.y})">
+            <circle r="16" fill="${color}" fill-opacity="0.25" />
+            <circle r="8" fill="${color}" stroke="#ffffff" stroke-width="2" />
+            <text y="-14" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="bold">🛵 ${d.name}</text>
+          </g>
+        `;
+      }).join('');
+
+      document.getElementById('fleetRadarMap').innerHTML = `
+        <svg class="radar-svg" viewBox="0 0 800 360">
+          <defs>
+            <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1"/>
+            </pattern>
+          </defs>
+          <rect width="800" height="360" fill="url(#grid)" />
+          <line x1="${p1.x}" y1="${p1.y}" x2="${p2.x}" y2="${p2.y}" stroke="#334155" stroke-dasharray="6,6" stroke-width="2" />
+
+          <!-- Branch 1 -->
+          <g transform="translate(${p1.x}, ${p1.y})">
+            <circle r="34" fill="#3b82f6" fill-opacity="0.18" stroke="#60a5fa" stroke-dasharray="4,4" />
+            <circle r="9" fill="#3b82f6" stroke="#fff" stroke-width="2" />
+            <text y="24" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="bold">⚕️ ${loc1.name}</text>
+          </g>
+
+          <!-- Branch 2 -->
+          <g transform="translate(${p2.x}, ${p2.y})">
+            <circle r="34" fill="#a855f7" fill-opacity="0.18" stroke="#c084fc" stroke-dasharray="4,4" />
+            <circle r="9" fill="#a855f7" stroke="#fff" stroke-width="2" />
+            <text y="24" text-anchor="middle" fill="#d8b4fe" font-size="12" font-weight="bold">⚕️ ${loc2.name}</text>
+          </g>
+
+          ${driverPins}
+        </svg>
+      `;
+    }
+
+    function toggleFleetSimulation() {
+      const btn = document.getElementById('fleetSimBtn');
+      if (fleetSimInterval) {
+        clearInterval(fleetSimInterval);
+        fleetSimInterval = null;
+        btn.textContent = '▶️ تشغيل محاكاة حية للمناديب';
+        return;
+      }
+      btn.textContent = '⏹️ إيقاف المحاكاة';
+      fleetSimInterval = setInterval(() => {
+        state.staff.filter(s => s.role === 'driver').forEach((d, idx) => {
+          d.lat += (idx % 2 === 0 ? 0.0006 : -0.0005);
+          d.lng += (idx % 2 === 0 ? 0.0007 : 0.0006);
+        });
+        saveState();
+        renderTrackingTab();
+      }, 2000);
+    }
+
+    function assignDeliveryOrder() {
+      const driverId = document.getElementById('newOrderDriver').value;
+      const customer = document.getElementById('newOrderCustomer').value.trim();
+      const address = document.getElementById('newOrderAddress').value.trim();
+      const amount = Number(document.getElementById('newOrderAmount').value) || 0;
+      const commission = Number(document.getElementById('newOrderCommission').value) || 0;
+
+      if (!customer || !address) {
+        showToast('⚠️ أدخل اسم العميل والعنوان');
+        return;
+      }
+      state.orders.unshift({
+        id: 'RX-' + Math.floor(100 + Math.random() * 900),
+        driverId,
+        customer,
+        address,
+        amount,
+        commission,
+        status: 'delivering'
+      });
+      saveState();
+      document.getElementById('newOrderCustomer').value = '';
+      document.getElementById('newOrderAddress').value = '';
+      renderTrackingTab();
+      showToast('🚀 تم إسناد الأوردر للمندوب بنجاح');
+    }
+
+    // ==================== Payroll ====================
+    function computeEmployeePayroll(member) {
+      const records = state.attendance.filter(a => a.userId === member.id);
+      const daysPresent = records.length;
+      const dailyRate = member.baseSalary / (Number(state.settings.workDays) || 26);
+      const minuteRate = dailyRate / 480;
+
+      let totalLateMins = 0;
+      let totalOvertimeMins = 0;
+      records.forEach(r => {
+        const m = calcAttendanceMetrics(r);
+        totalLateMins += m.lateMins;
+        totalOvertimeMins += m.overtimeMins;
+      });
+
+      const lateDeduction = Math.round(totalLateMins * minuteRate);
+      const overtimePay = Math.round((totalOvertimeMins / 60) * (member.overtimeRate || 40));
+      const deliveryCommissions = member.role === 'driver'
+        ? state.orders.filter(o => o.driverId === member.id && o.status === 'delivered').reduce((sum, o) => sum + Number(o.commission || 0), 0)
+        : 0;
+
+      const netPay = Math.max(0, Math.round(member.baseSalary - lateDeduction + overtimePay + deliveryCommissions));
+      return { daysPresent, totalLateMins, lateDeduction, overtimePay, deliveryCommissions, netPay };
+    }
+
+    function renderPayrollTable() {
+      document.getElementById('payrollTableBody').innerHTML = state.staff.map(s => {
+        const p = computeEmployeePayroll(s);
+        return `
+          <tr>
+            <td><strong>${s.name}</strong></td>
+            <td>${s.role === 'driver' ? 'مندوب توصيل' : 'صيدلي / موظف'}</td>
+            <td>${s.baseSalary} ج.م</td>
+            <td>${p.daysPresent} يوم</td>
+            <td style="color:var(--danger);">-${p.lateDeduction} ج.م</td>
+            <td style="color:var(--success);">+${p.overtimePay + p.deliveryCommissions} ج.م</td>
+            <td><strong>${p.netPay} ج.م</strong></td>
+            <td><button class="btn btn-outline btn-sm" onclick="openPayslip('${s.id}')">🧾 قسيمة</button></td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openPayslip(staffId) {
+      const s = state.staff.find(x => x.id === staffId);
+      const p = computeEmployeePayroll(s);
+      document.getElementById('payslipContent').innerHTML = `
+        <div style="border:1px solid var(--border);border-radius:12px;padding:16px;">
+          <h3 style="margin-bottom:4px;">${state.settings.companyName}</h3>
+          <small style="color:var(--text-muted);">قسيمة راتب شهرية — ${TODAY}</small>
+          <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);" />
+          <p><strong>الاسم:</strong> ${s.name} (${s.role === 'driver' ? 'مندوب توصيل' : 'صيدلي / موظف'})</p>
+          <p><strong>الفرع المعتمد:</strong> ${getLocLabel(s.allowedLoc)}</p>
+          <p><strong>أيام الحضور المسجلة:</strong> ${p.daysPresent} يوم</p>
+          <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);" />
+          <p>الراتب الأساسي: <strong>${s.baseSalary} ج.م</strong></p>
+          <p style="color:var(--danger);">خصم التأخير غير المعفى (${p.totalLateMins} د): <strong>-${p.lateDeduction} ج.م</strong></p>
+          <p style="color:var(--success);">بدل الساعات الإضافية: <strong>+${p.overtimePay} ج.م</strong></p>
+          ${s.role === 'driver' ? `<p style="color:var(--success);">عمولات التوصيل المُسلّمة: <strong>+${p.deliveryCommissions} ج.م</strong></p>` : ''}
+          <hr style="margin:12px 0;border:none;border-top:1px solid var(--border);" />
+          <h3 style="color:var(--primary-dark);">صافي الراتب المستحق: ${p.netPay} ج.م</h3>
+        </div>
+      `;
+      openModal('payslipModal');
+    }
+
+    function exportPayrollCSV() {
+      let csv = "\uFEFFالاسم,الدور,الراتب الاساسي,ايام الحضور,الخصومات,الاضافي والعمولات,الصافي\n";
+      state.staff.forEach(s => {
+        const p = computeEmployeePayroll(s);
+        csv += `${s.name},${s.role === 'driver' ? 'مندوب' : 'صيدلي/موظف'},${s.baseSalary},${p.daysPresent},${p.lateDeduction},${p.overtimePay + p.deliveryCommissions},${p.netPay}\n`;
+      });
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `abdulaziz-pharmacies-payroll-${TODAY}.csv`;
+      a.click();
+    }
+
+    // ==================== Team Management ====================
+    function renderTeamTable() {
+      document.getElementById('teamTableBody').innerHTML = state.staff.map(s => `
+        <tr>
+          <td><strong>${s.name}</strong></td>
+          <td>${s.role === 'driver' ? '🛵 مندوب' : '💊 صيدلي/موظف'}</td>
+          <td><code>${s.pin}</code></td>
+          <td><span class="badge badge-info">${getLocLabel(s.allowedLoc)}</span></td>
+          <td>${s.baseSalary} ج.م</td>
+          <td>
+            <button class="btn btn-outline btn-sm" onclick="openStaffModal('${s.id}')">تعديل</button>
+            <button class="btn btn-danger btn-sm" onclick="deleteStaff('${s.id}')">حذف</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function openStaffModal(id = '') {
+      document.getElementById('editStaffId').value = id;
+      if (id) {
+        const s = state.staff.find(x => x.id === id);
+        document.getElementById('staffModalTitle').textContent = '✏️ تعديل بيانات الموظف';
+        document.getElementById('staffNameInput').value = s.name;
+        document.getElementById('staffRoleInput').value = s.role;
+        document.getElementById('staffPinInput').value = s.pin;
+        document.getElementById('staffLocationInput').value = s.allowedLoc || 'both';
+        document.getElementById('staffSalaryInput').value = s.baseSalary;
+        document.getElementById('staffOvertimeInput').value = s.overtimeRate || 40;
+      } else {
+        document.getElementById('staffModalTitle').textContent = '➕ إضافة صيدلي / موظف / مندوب';
+        document.getElementById('staffNameInput').value = '';
+        document.getElementById('staffRoleInput').value = 'employee';
+        document.getElementById('staffPinInput').value = '';
+        document.getElementById('staffLocationInput').value = 'both';
+        document.getElementById('staffSalaryInput').value = 6000;
+        document.getElementById('staffOvertimeInput').value = 40;
+      }
+      openModal('staffModal');
+    }
+
+    function saveStaffMember() {
+      const id = document.getElementById('editStaffId').value;
+      const name = document.getElementById('staffNameInput').value.trim();
+      const role = document.getElementById('staffRoleInput').value;
+      const pin = document.getElementById('staffPinInput').value.trim();
+      const allowedLoc = document.getElementById('staffLocationInput').value;
+      const baseSalary = Number(document.getElementById('staffSalaryInput').value) || 0;
+      const overtimeRate = Number(document.getElementById('staffOvertimeInput').value) || 0;
+
+      if (!name || !pin) {
+        showToast('⚠️ الاسم والكود السري مطلوبان');
+        return;
+      }
+      if (id) {
+        const s = state.staff.find(x => x.id === id);
+        Object.assign(s, { name, role, pin, allowedLoc, baseSalary, overtimeRate });
+      } else {
+        state.staff.push({
+          id: 'stf_' + Date.now(),
+          name, role, pin, allowedLoc, baseSalary, overtimeRate,
+          liveTracking: role === 'driver',
+          status: 'available',
+          lat: state.settings.loc1.lat,
+          lng: state.settings.loc1.lng
+        });
+      }
+      saveState();
+      closeModal('staffModal');
+      renderTeamTable();
+      renderManagerKPIs();
+      showToast('✅ تم حفظ بيانات الفريق');
+    }
+
+    function deleteStaff(id) {
+      state.staff = state.staff.filter(s => s.id !== id);
+      saveState();
+      renderTeamTable();
+      renderManagerKPIs();
+    }
+
+    // ==================== Settings & Export ====================
+    function loadSettingsForm() {
+      const s = state.settings;
+      document.getElementById('setCompanyName').value = s.companyName;
+      document.getElementById('setManagerPin').value = s.managerPin;
+      document.getElementById('setStartTime').value = s.startTime;
+      document.getElementById('setEndTime').value = s.endTime;
+      document.getElementById('setGraceMins').value = s.graceMins;
+      document.getElementById('setWorkDays').value = s.workDays;
+
+      document.getElementById('setLoc1Name').value = s.loc1.name;
+      document.getElementById('setLoc1Lat').value = s.loc1.lat;
+      document.getElementById('setLoc1Lng').value = s.loc1.lng;
+      document.getElementById('setLoc1Radius').value = s.loc1.radius;
+
+      document.getElementById('setLoc2Name').value = s.loc2.name;
+      document.getElementById('setLoc2Lat').value = s.loc2.lat;
+      document.getElementById('setLoc2Lng').value = s.loc2.lng;
+      document.getElementById('setLoc2Radius').value = s.loc2.radius;
+    }
+
+    function captureCurrentGPSForLocation(locNum) {
+      if (!navigator.geolocation) {
+        showToast('⚠️ المتصفح لا يدعم التقاط GPS');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById(`setLoc${locNum}Lat`).value = pos.coords.latitude.toFixed(6);
+          document.getElementById(`setLoc${locNum}Lng`).value = pos.coords.longitude.toFixed(6);
+          showToast(`✅ تم التقاط إحداثيات موقعك لفرع الصيدلية ${locNum}`);
+        },
+        () => showToast('⚠️ يرجى تفعيل GPS في الهاتف والمحاولة مرة أخرى'),
+        { enableHighAccuracy: true }
+      );
+    }
+
+    function saveSettings() {
+      const s = state.settings;
+      s.companyName = document.getElementById('setCompanyName').value.trim() || s.companyName;
+      s.managerPin = document.getElementById('setManagerPin').value.trim() || s.managerPin;
+      s.startTime = document.getElementById('setStartTime').value;
+      s.endTime = document.getElementById('setEndTime').value;
+      s.graceMins = Number(document.getElementById('setGraceMins').value) || 15;
+      s.workDays = Number(document.getElementById('setWorkDays').value) || 26;
+
+      s.loc1 = {
+        name: document.getElementById('setLoc1Name').value.trim() || 'صيدليات عبدالعزيز - الفرع الأول',
+        lat: Number(document.getElementById('setLoc1Lat').value),
+        lng: Number(document.getElementById('setLoc1Lng').value),
+        radius: Number(document.getElementById('setLoc1Radius').value) || 150
+      };
+      s.loc2 = {
+        name: document.getElementById('setLoc2Name').value.trim() || 'صيدليات عبدالعزيز - الفرع الثاني',
+        lat: Number(document.getElementById('setLoc2Lat').value),
+        lng: Number(document.getElementById('setLoc2Lng').value),
+        radius: Number(document.getElementById('setLoc2Radius').value) || 150
+      };
+      saveState();
+      document.getElementById('headerCompanyName').textContent = s.companyName;
+      showToast('✅ تم حفظ إعدادات صيدليات عبدالعزيز والفروع');
+    }
+
+    function exportStandaloneHTML() {
+      saveSettings();
+      let html = document.documentElement.outerHTML;
+      const serialized = JSON.stringify(state);
+      html = html.replace(/const DEFAULT_STATE = \{[\s\S]*?\n    \};/, `const DEFAULT_STATE = ${serialized};`);
+      const blob = new Blob(['<!DOCTYPE html>\n' + html], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'index.html';
+      a.click();
+      showToast('📦 تم تحميل ملف index.html الجاهز للنشر');
+    }
+
+    // Live Clock
+    setInterval(() => {
+      const now = new Date();
+      const clockEl = document.getElementById('empClock');
+      const dateEl = document.getElementById('empDate');
+      if (clockEl) clockEl.textContent = now.toLocaleTimeString('ar-EG');
+      if (dateEl) dateEl.textContent = now.toLocaleDateString('ar-EG', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+    }, 1000);
+
+    selectLoginRole('employee');
+  </script>
+</body>
+</html>
